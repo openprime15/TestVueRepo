@@ -1,12 +1,12 @@
 <template>
   <v-container fluid>
     <div>
-      <v-navigation-drawer :width="width" :value="true" stateless id="capture2">
+      <v-navigation-drawer :width="width" :model-value="true" permanent id="capture2">
         <v-img :aspect-ratio="16 / 9" src="https://i.imgur.com/MUlLzZP.jpg">
-          <v-row align="end" class="lightbox white--text pa-2 fill-height">
+          <v-row align="end" class="lightbox text-white pa-2 fill-height">
             <v-col>
               <div class="subheading">목표 도전</div>
-              <div class="body-1">도전합니다</div>
+              <div class="text-body-1">도전합니다</div>
             </v-col>
           </v-row>
         </v-img>
