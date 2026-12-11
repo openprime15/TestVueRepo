@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <v-app-bar app color="red accent-1" dark>
+    <v-app-bar color="red-accent-1" theme="dark">
       <div class="d-flex align-center">
         <v-img
           alt="Vuetify Logo"
@@ -13,7 +13,7 @@
 
         <v-img
           alt="Vuetify Name"
-          class="shrink mt-1 hidden-sm-and-down"
+          class="shrink mt-1 d-none d-md-block"
           contain
           min-width="100"
           src="https://cdn.vuetifyjs.com/images/logos/vuetify-name-dark.png"
