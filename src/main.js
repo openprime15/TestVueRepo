@@ -1,13 +1,11 @@
-import Vue from "vue";
+import { createApp } from "vue";
 import App from "./App.vue";
 import store from "./store";
 import router from "./router";
 import vuetify from "./plugins/vuetify";
-import firebase from "firebase";
+import { initializeApp } from "firebase/app";
 
-Vue.config.productionTip = false;
-
-firebase.initializeApp({
+initializeApp({
   apiKey: process.env.VUE_APP_FIREBASE_KEY,
   authDomain: "t4ir-blockchain-testprime.firebaseapp.com",
   databaseURL: "https://t4ir-blockchain-testprime.firebaseio.com",
@@ -18,9 +16,4 @@ firebase.initializeApp({
   measurementId: "G-2M1FGCNFFQ",
 });
 
-new Vue({
-  store,
-  router,
-  vuetify,
-  render: (h) => h(App),
-}).$mount("#app");
+createApp(App).use(store).use(router).use(vuetify).mount("#app");

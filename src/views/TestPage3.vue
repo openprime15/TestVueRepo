@@ -24,7 +24,7 @@
 </template>
 
 <script>
-import firebase from "firebase";
+import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 
 export default {
   name: "TestPage3",
@@ -45,11 +45,9 @@ export default {
 
     onUpload() {
       this.picture = null;
-      const storageRef = firebase
-        .storage()
-        .ref(`${this.imageData.name}`)
-        .put(this.imageData);
-      storageRef.on(
+      const storageRef = ref(getStorage(), `${this.imageData.name}`);
+      const uploadTask = uploadBytesResumable(storageRef, this.imageData);
+      uploadTask.on(
         `state_changed`,
         snapshot => {
           this.uploadValue =
@@ -60,7 +58,7 @@ export default {
         },
         () => {
           this.uploadValue = 100;
-          storageRef.snapshot.ref.getDownloadURL().then(url => {
+          getDownloadURL(uploadTask.snapshot.ref).then(url => {
             this.picture = url;
           });
         }
